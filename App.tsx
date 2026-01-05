@@ -122,9 +122,12 @@ const App: React.FC = () => {
   }, [prefs.isActive, prefs.interval, triggerNudge]);
 
   const toggleActive = () => setPrefs(prev => ({ ...prev, isActive: !prev.isActive }));
+  
   const updatePref = <K extends keyof NudgePreferences>(key: K, value: NudgePreferences[K]) => {
     setPrefs(prev => ({ ...prev, [key]: value }));
-    if (key === 'interval') setTimeToNext((value as number) * 60);
+    if (key === 'interval' && typeof value === 'number') {
+      setTimeToNext(value * 60);
+    }
   };
 
   const addCustomPhrase = (e: React.FormEvent) => {
