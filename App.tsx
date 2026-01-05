@@ -320,6 +320,13 @@ const App: React.FC = () => {
         </div>
       )}
 
+      {/* Watermark */}
+      <div className="fixed bottom-4 right-4 pointer-events-none opacity-50 z-0">
+        <span className="text-[10px] uppercase tracking-[0.3em] font-medium text-neutral-400">
+          by tegi
+        </span>
+      </div>
+
       {currentNudge && (
         <NudgeToast phrase={currentNudge} onClose={() => setCurrentNudge(null)} />
       )}
